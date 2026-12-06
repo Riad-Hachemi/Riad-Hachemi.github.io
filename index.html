@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riad</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;600&family=Orbitron:wght@500;700&family=Cinzel:wght@500;700&family=Fredoka:wght@400;600&display=swap">
+<script>
+(function(){
+  var t=null;
+  try{t=localStorage.getItem('riad-theme')}catch(e){}
+  if(['dark','light','starwars','greek','sponge'].indexOf(t)<0)t=null;
+  if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  /* Dark (Advent of Code) */
+  --bg:#0f0f23;--panel:#10101a;--text:#cccccc;--dim:#666666;--green:#00cc00;--bright:#99ff99;--gold:#ffff66;--border:#333340;
+  --gl:5px;--bgimg:none;--bgsize:auto;--hfont:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;--bfont:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;--rule:1px solid var(--border);
+}
+:root[data-theme="light"]{--bg:#f4f4e8;--panel:#ebebdc;--text:#2a2a2a;--dim:#8a8a7a;--green:#0a7a0a;--bright:#055a05;--gold:#9a7b00;--border:#c9c9b5;--gl:0px}
+:root[data-theme="starwars"]{
+  --bg:#04050a;--panel:#0e0f16;--text:#c9ccd6;--dim:#6d7080;--green:#ffe81f;--bright:#fff6a8;--gold:#4bd5ee;--border:#2a2c3a;--gl:6px;
+  --hfont:"Orbitron","Source Code Pro",ui-monospace,Menlo,Consolas,monospace;
+  --bgimg:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#ffe81f,transparent),radial-gradient(1px 1px at 230px 200px,#fff,transparent),radial-gradient(1px 1px at 50px 240px,#9fd8ff,transparent),radial-gradient(1px 1px at 200px 20px,#fff,transparent);
+  --bgsize:280px 280px;
+}
+:root[data-theme="greek"]{
+  --bg:#f3efe6;--panel:#e9e2d0;--text:#2b2b3a;--dim:#8a8575;--green:#1f4e8c;--bright:#0d3a75;--gold:#b8892b;--border:#d4c9ae;--gl:0px;
+  --hfont:"Cinzel",Georgia,"Times New Roman",serif;--bfont:Georgia,"Times New Roman",serif;--rule:3px double #b8892b;
+}
+:root[data-theme="sponge"]{
+  --bg:#92dcf0;--panel:#78cfe6;--text:#0f2f3a;--dim:#2f6070;--green:#075a78;--bright:#003d57;--gold:#f2a900;--border:#4fb4d0;--gl:0px;
+  --hfont:"Fredoka","Trebuchet MS",sans-serif;--bfont:"Fredoka","Trebuchet MS",sans-serif;
+  --bgimg:radial-gradient(circle at 20px 30px,rgba(255,255,255,.4) 0 5px,transparent 6px),radial-gradient(circle at 110px 150px,rgba(255,255,255,.35) 0 8px,transparent 9px),radial-gradient(circle at 200px 70px,rgba(255,255,255,.3) 0 4px,transparent 5px),radial-gradient(circle at 60px 230px,rgba(255,255,255,.3) 0 6px,transparent 7px);
+  --bgsize:260px 260px;
+}
+html{height:100%}
+body{margin:0;min-height:100%;background-color:var(--bg);background-image:var(--bgimg);background-size:var(--bgsize);color:var(--text);font-family:var(--bfont);font-size:14pt;font-weight:300;line-height:1.5}
+:root[data-theme="sponge"] body{font-weight:400}
+a{color:var(--green);text-decoration:none}
+a:hover,a:focus{color:var(--bright);text-shadow:0 0 var(--gl) var(--bright);text-decoration:underline}
+header{display:flex;flex-wrap:wrap;gap:0 2em;padding:1em 1.5em;align-items:baseline;border-bottom:var(--rule)}
+:root[data-theme="dark"] header,:root[data-theme="starwars"] header,:root[data-theme="light"] header,:root[data-theme="sponge"] header{border-bottom:0}
+header h1{margin:0;font-family:var(--hfont);font-size:1em;font-weight:600;color:var(--green);text-shadow:0 0 var(--gl) var(--green)}
+header h1 span{color:var(--gold)}
+nav a::before{content:"["}nav a::after{content:"]"}
+.right{margin-left:auto}
+.right button{font:inherit;background:none;border:0;color:var(--green);cursor:pointer;padding:0}
+.right button:hover{color:var(--bright)}
+main{max-width:46em;margin:0 auto;padding:0 1.5em 3em}
+pre{margin:0;font:inherit;overflow-x:auto}
+.art{color:var(--green);line-height:1.15;font-size:11pt;margin:.5em 0 1em}
+.s{color:var(--gold);text-shadow:0 0 var(--gl) var(--gold)}
+.d{color:var(--dim)}
+h2{font-family:var(--hfont);font-size:1em;font-weight:400;color:var(--green);text-shadow:0 0 var(--gl) var(--green);margin:2em 0 .8em}
+p{margin:.8em 0}
+em{color:var(--bright);font-style:normal;text-shadow:0 0 var(--gl) var(--bright)}
+code{background:var(--panel);padding:.05em .35em}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--green);vertical-align:text-bottom;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+footer{text-align:center;color:var(--dim);padding:2em 1em;font-size:11pt}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+@media (max-width:600px){body{font-size:12pt}.art{font-size:8pt}.right{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>riad<span>.</span>dev</h1>
+  <nav><a href="https://github.com/your-username">GitHub</a></nav>
+  <div class="right"><button id="theme" type="button">[Theme]</button></div>
+</header>
+
+<main>
+
+
+<h2><span id="hi" dir="auto">Hello</span></h2>
+<p>Hi, I’m <em>Riad</em>. Welcome to my corner of the internet.</p>
+<p>You can find my code on <a href="https://github.com/your-username">GitHub</a>.</p>
+
+<h2> Notice!! </h2>
+<p>The full website is <em>coming soon</em>. Check back later.</p>
+<p class="d">Status: <code>under construction</code></p>
+</main>
+
+  <footer> <span id="y"></span> Tutto Passa</footer>
+
+
+<script>
+(function(){
+  var y=document.getElementById('y');if(y)y.textContent=new Date().getFullYear();
+  var hi=document.getElementById('hi');
+  if(hi){
+    var g=['Hello','Bonjour','مرحبا','Azul','Hola','Hallo','Ciao','Olá','Привет','你好','こんにちは','안녕하세요','Merhaba','नमस्ते'],i=0;
+    hi.style.transition='opacity .4s';
+    setInterval(function(){
+      hi.style.opacity=0;
+      setTimeout(function(){i=(i+1)%g.length;hi.textContent=g[i];hi.style.opacity=1;},400);
+    },2200);
+  }
+  var themes=['dark','light','starwars','greek','sponge'];
+  var names={dark:'Dark',light:'Light',starwars:'Star Wars',greek:'Greek Myth',sponge:'SpongeBob'};
+  var b=document.getElementById('theme'),r=document.documentElement;
+  function label(){var t=r.getAttribute('data-theme');if(b)b.textContent='[Theme: '+(names[t]||t)+']';}
+  label();
+  if(b)b.addEventListener('click',function(){
+    var c=themes.indexOf(r.getAttribute('data-theme'));
+    var n=themes[(c+1)%themes.length];
+    r.setAttribute('data-theme',n);
+    try{localStorage.setItem('riad-theme',n)}catch(e){}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
